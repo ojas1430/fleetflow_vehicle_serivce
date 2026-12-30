@@ -7,13 +7,13 @@ import com.ojasx.fleetflow_vehicle_service.service.VehicleService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/vehicles")
+@CrossOrigin(origins = "http://localhost:5173")
 public class VehicleController {
 
     private final VehicleService vehicleService;
@@ -35,5 +35,13 @@ public class VehicleController {
                 responseDTO,
                 HttpStatus.CREATED
         );
+    }
+
+    @GetMapping
+    public ResponseEntity<List<VehicleResponseDTO>> getAllVehicles() {
+
+        List<VehicleResponseDTO> vehicles = vehicleService.getAllVehicles();
+
+        return new ResponseEntity<>(vehicles, HttpStatus.OK);
     }
 }

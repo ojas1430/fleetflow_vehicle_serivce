@@ -8,6 +8,8 @@ import com.ojasx.fleetflow_vehicle_service.repository.VehicleRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class VehicleService {
@@ -60,5 +62,12 @@ public class VehicleService {
                         vehicle.getVehicleIdentificationNumber()
                 )
                 .build();
+    }
+
+    public List<VehicleResponseDTO> getAllVehicles() {
+        return vehicleRepository.findAll()
+                .stream()
+                .map(vehicle -> mapToResponse(vehicle))
+                .toList();
     }
 }
